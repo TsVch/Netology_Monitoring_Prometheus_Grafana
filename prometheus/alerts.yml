@@ -1,0 +1,15 @@
+groups:
+  - name: spring-boot-alerts
+    rules:
+      - alert: HighJvmHeapUsage
+        expr: |
+          sum(jvm_memory_used_bytes{application="monitoring-demo", area="heap"})
+          /
+          sum(jvm_memory_max_bytes{application="monitoring-demo", area="heap"})
+          > 0.70
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "High JVM heap usage"
+          description: "JVM heap usage is above 70% for more than 30 seconds."
